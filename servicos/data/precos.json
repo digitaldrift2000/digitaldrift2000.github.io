@@ -1,6 +1,6 @@
 {
-    "version": "2026.11.27.02",
-    "updated_at": "2026-11-27T14:07:53-03:00",
+    "version": "2026.11.27.03",
+    "updated_at": "2026-11-27T14:09:04-03:00",
     "settings": {
         "company_name": "Digital Drift",
         "whatsapp": "5533984024108",
@@ -57,9 +57,9 @@
             "id": 1,
             "name": "Kit formatação",
             "description": "Formatação do sistema com instalação de programas básicos e drivers essenciais com backup.",
-            "price": 144.9,
+            "price": 145,
             "price_type": "fixo",
-            "price_label": "R$ 144,90",
+            "price_label": "R$ 145,00",
             "category_id": 1,
             "featured": true,
             "order": 10
