@@ -595,6 +595,117 @@
       .price-invite-icon{margin-bottom:2px}
     }
 
+
+    /* =========================================================
+       POLISH — ícones, cards e microinterações
+       ========================================================= */
+    ::selection{background:rgba(47,114,109,.18)}
+    :focus-visible{outline:2px solid #2f726d;outline-offset:3px;border-radius:8px}
+
+    /* Tiles de ícone: gradiente suave, brilho interno e sombra leve */
+    .quick-icon,.service-icon,.step-icon,.status-icon,.prep-card-icon,.onsite-note-icon,.price-invite-icon,.example-icon{
+      border:1px solid rgba(47,114,109,.14);
+      background:linear-gradient(145deg,#f3f9f7,#e0eeea);
+      color:#2f726d;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 14px rgba(47,114,109,.10);
+      transition:transform .28s cubic-bezier(.3,1.5,.5,1),box-shadow .25s ease;
+    }
+    .service-icon{width:52px;height:52px;border-radius:16px;font-size:24px}
+    .quick-icon,.status-icon,.step-icon,.example-icon{border-radius:13px}
+
+    /* Tiles alternando com o tom quente (terracota) */
+    .quick-card:nth-child(even) .quick-icon,
+    .service-card:nth-child(even) .service-icon,
+    .step-card:nth-child(2) .step-icon,
+    .status-row:nth-child(even) .status-icon,
+    .example:nth-child(2) .example-icon,
+    .price-invite-icon{
+      background:linear-gradient(145deg,#fff7ee,#f8e3cf);
+      color:#a35f33;
+      border-color:rgba(181,111,61,.20);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 14px rgba(181,111,61,.13);
+    }
+
+    /* Serviço em destaque: ícone sólido */
+    .service-card.featured .service-icon{
+      background:linear-gradient(145deg,#3d8f88,#2b6b66);
+      color:#fff;border-color:transparent;
+      box-shadow:0 10px 22px rgba(47,114,109,.30),inset 0 1px 0 rgba(255,255,255,.25);
+    }
+
+    /* Hover: ícone dá uma "balançadinha" simpática */
+    .quick-card:hover .quick-icon,
+    .service-card:hover .service-icon,
+    .step-card:hover .step-icon,
+    .status-row:hover .status-icon,
+    .example:hover .example-icon{transform:translateY(-2px) rotate(-6deg) scale(1.07)}
+
+    /* Cards um pouco mais vivos */
+    .quick-card,.service-card,.step-card,.example{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+    .step-card:hover,.example:hover{transform:translateY(-2px);border-color:rgba(47,114,109,.20);box-shadow:0 14px 30px rgba(44,57,53,.07)}
+    .status-row{transition:background .2s ease}
+    .status-row:hover{background:rgba(47,114,109,.045)}
+
+    /* Seta dos cards de atalho em "bolinha" */
+    .quick-arrow{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f1efe8;font-size:15px;transition:transform .2s ease,background .2s ease,color .2s ease}
+    .quick-card:hover .quick-arrow{background:#2f726d;color:#fff}
+
+    /* Selos de destaque no hero */
+    .proof-item i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(39,132,93,.12);font-size:13px}
+    .hero-welcome i{display:grid;place-items:center;width:26px;height:26px;margin-top:0;border-radius:50%;background:rgba(181,111,61,.14);font-size:15px;flex:0 0 auto;animation:heart-beat 2.8s ease-in-out infinite}
+    @keyframes heart-beat{0%,100%{transform:scale(1)}8%{transform:scale(1.14)}16%{transform:scale(1)}24%{transform:scale(1.1)}32%{transform:scale(1)}}
+
+    /* Status "Disponível" pulsando de leve */
+    .online::before{animation:dot-pulse 2.2s ease-in-out infinite}
+    @keyframes dot-pulse{0%,100%{box-shadow:0 0 0 3px rgba(39,132,93,.16)}50%{box-shadow:0 0 0 7px rgba(39,132,93,0)}}
+
+    /* Ícones dos fluxos (Equipamentos / Rede) viram tiles */
+    .workflow-label i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#f3f9f7,#e0eeea);border:1px solid rgba(47,114,109,.14);color:#2f726d;font-size:19px}
+    .workflow-card:nth-child(2) .workflow-label i{background:linear-gradient(145deg,#fff7ee,#f8e3cf);border-color:rgba(181,111,61,.2);color:#a35f33}
+    .onsite-note-detail i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(47,114,109,.10);font-size:14px}
+
+    /* Checks mais gostosos */
+    .check-mark{transition:transform .2s ease}
+    .check:hover .check-mark{transform:scale(1.1)}
+
+    /* Botões: ícones um pouco maiores e setinhas que "andam" no hover */
+    .btn{border-radius:13px}
+    .btn i{font-size:17px;transition:transform .2s ease}
+    .btn:hover .ri-arrow-right-up-line,.btn:hover .ri-external-link-line,.portal-btn:hover .ri-arrow-right-up-line{transform:translate(2px,-2px)}
+    .btn:active{transform:translateY(0) scale(.98)}
+    .nav .portal-btn i:first-child{font-size:16px}
+
+    /* Menu: sublinhado animado */
+    .nav>a:not(.portal-btn){position:relative}
+    .nav>a:not(.portal-btn)::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+    .nav>a:not(.portal-btn):hover::after{transform:scaleX(1)}
+
+    /* Tags dos serviços */
+    .service-tags span{background:#faf8f3;transition:background .2s ease,color .2s ease,border-color .2s ease}
+    .service-card:hover .service-tags span{background:#f1f7f5;color:#3f6f69;border-color:rgba(47,114,109,.16)}
+
+    /* FAQ */
+    details{transition:border-color .2s ease,box-shadow .2s ease}
+    details:hover{border-color:rgba(47,114,109,.20)}
+    details[open]{border-color:rgba(47,114,109,.26);box-shadow:0 12px 30px rgba(44,57,53,.06)}
+    summary{transition:color .2s ease}
+    summary:hover{color:#2f726d}
+    summary::after{transition:transform .25s ease,background .2s ease,color .2s ease,border-color .2s ease}
+    details[open] summary::after{background:#2f726d;color:#fff;border-color:transparent}
+
+    /* Rodapé */
+    .footer-symbol{background:linear-gradient(145deg,#f3f9f7,#e0eeea);border-color:rgba(47,114,109,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+
+    /* WhatsApp flutuante: verde mais bonito, ícone branco e anel pulsando */
+    .whatsapp-float{background:linear-gradient(145deg,#2fe07a,#1fb85a);color:#fff;box-shadow:0 12px 28px rgba(31,184,90,.35)}
+    .whatsapp-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(38,211,102,.55);animation:wa-pulse 2.8s ease-out infinite;pointer-events:none}
+    @keyframes wa-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+
+    /* Dock mobile: ícones um pouco maiores */
+    @media (max-width:760px){
+      .mobile-dock a i{font-size:18px}
+    }
+
 </style>
 </head>
 <body>
